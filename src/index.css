@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-primary: #4f46e5;
+  --color-brand-accent: #f59e0b;
+  --color-app-bg: #f1f5f9;
+  --color-card-bg: #ffffff;
+  --color-app-border: #e2e8f0;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+}
+
+@layer base {
+  body {
+    @apply bg-app-bg text-text-main font-sans antialiased selection:bg-brand-primary/20;
+  }
+}
+
+@layer components {
+  .hd-card {
+    @apply bg-card-bg border border-app-border rounded-xl shadow-sm;
+  }
+  
+  .mono-label {
+    @apply font-mono text-[10px] uppercase tracking-wider text-text-muted font-bold;
+  }
+
+  .nav-link {
+    @apply text-text-muted hover:text-text-main transition-colors text-sm font-medium h-14 flex items-center px-4 border-b-2 border-transparent hover:border-app-border;
+  }
+
+  .nav-link-active {
+    @apply text-brand-primary border-brand-primary hover:border-brand-primary;
+  }
+}
